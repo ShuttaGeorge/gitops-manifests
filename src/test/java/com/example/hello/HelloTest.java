@@ -35,7 +35,7 @@ class HelloTest {
             );
 
             assertEquals(200, response.statusCode());
-            assertEquals("Hello, world!\n", response.body());
+            assertEquals("Hello, GitOps!\n", response.body());
         } finally {
             server.stop(0);
         }
