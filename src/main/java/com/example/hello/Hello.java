@@ -19,7 +19,7 @@ public class Hello {
                 os.write(body);
             }
         });
-        server.setExecutor(null);
+        server.setExecutor(java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor());
         server.start();
         System.out.println("Hello, world! Server started on port " + server.getAddress().getPort());
         return server;
