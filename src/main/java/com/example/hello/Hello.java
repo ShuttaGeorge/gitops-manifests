@@ -9,8 +9,8 @@ import java.nio.charset.StandardCharsets;
 
 public class Hello {
 
-    public static void main(String[] args) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", 8080), 0);
+    public static HttpServer startServer(int port) throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.createContext("/", exchange -> {
             byte[] body = "Hello, world!\n".getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "text/plain; charset=UTF-8");
@@ -21,6 +21,11 @@ public class Hello {
         });
         server.setExecutor(null);
         server.start();
-        System.out.println("Hello, world! Server started on port 8080");
+        System.out.println("Hello, world! Server started on port " + server.getAddress().getPort());
+        return server;
+    }
+
+    public static void main(String[] args) throws IOException {
+        startServer(8080);
     }
 }

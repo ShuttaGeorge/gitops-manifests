@@ -1,9 +1,13 @@
 package com.example.hello;
 
+import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -12,21 +16,28 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class HelloTest {
 
     @Test
-    void testHelloClassAndMain() {
+    void testServerRespondsWithHelloWorld() throws IOException, InterruptedException {
         Hello instance = new Hello();
         assertNotNull(instance);
 
-        PrintStream originalOut = System.out;
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-
+        HttpServer server = Hello.startServer(0);
         try {
-            System.setOut(new PrintStream(outputStream, true, StandardCharsets.UTF_8));
-            Hello.main(new String[0]);
-        } finally {
-            System.setOut(originalOut);
-        }
+            int port = server.getAddress().getPort();
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://127.0.0.1:" + port + "/"))
+                    .GET()
+                    .build();
 
-        String printed = outputStream.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
-        assertEquals("Hello, world!\n", printed);
+            HttpResponse<String> response = client.send(
+                    request,
+                    HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)
+            );
+
+            assertEquals(200, response.statusCode());
+            assertEquals("Hello, world!\n", response.body());
+        } finally {
+            server.stop(0);
+        }
     }
 }
