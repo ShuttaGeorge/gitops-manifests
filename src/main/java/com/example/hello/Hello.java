@@ -12,7 +12,7 @@ public class Hello {
     public static HttpServer startServer(int port) throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.createContext("/", exchange -> {
-            byte[] body = "Hello, GitOps!\n".getBytes(StandardCharsets.UTF_8);
+            byte[] body = "Hello, Java!\n".getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "text/plain; charset=UTF-8");
             exchange.sendResponseHeaders(200, body.length);
             try (OutputStream os = exchange.getResponseBody()) {
