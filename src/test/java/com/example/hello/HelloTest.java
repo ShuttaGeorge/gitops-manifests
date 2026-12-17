@@ -35,7 +35,7 @@ class HelloTest {
             );
 
             assertEquals(200, response.statusCode());
-            assertEquals("Hello, Java!\n", response.body());
+            assertEquals("Hello, World!\n", response.body());
         } finally {
             server.stop(0);
         }
